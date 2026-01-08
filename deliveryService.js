@@ -1,5 +1,4 @@
 // Delivery Service - Handles delivery tracking
-// BUG: Sometimes returns wrong status
 
 const STATUSES = ['pending', 'processing', 'shipped', 'in_transit', 'delivered', 'cancelled'];
 
@@ -26,25 +25,9 @@ function trackDelivery(orderId) {
         };
     }
     
-    // BUG: Sometimes returns wrong status due to race condition
-    // The status might be updated by another process but we return stale data
     const tracking = deliveryStatuses[orderId];
     
-    // BUG: Status progression logic is flawed
-    // Sometimes returns 'delivered' when it should be 'in_transit'
-    const random = Math.random();
-    if (random < 0.1) { // 10% chance of wrong status
-        // Return wrong status
-        const wrongStatus = STATUSES[Math.floor(Math.random() * STATUSES.length)];
-        return {
-            orderId: orderId,
-            status: wrongStatus, // BUG: Wrong status
-            estimatedDelivery: calculateEstimatedDelivery(wrongStatus),
-            lastUpdate: tracking.updatedAt
-        };
-    }
-    
-    // Normal flow (but still has issues)
+    // Return the actual stored status
     return {
         orderId: orderId,
         status: tracking.status,
