@@ -1,0 +1,26 @@
+{
+  "name": "retail-workflow",
+  "version": "1.0.0",
+  "description": "Simple retail workflow application with order, checkout, payment, and delivery services",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "keywords": [
+    "retail",
+    "workflow",
+    "order",
+    "checkout",
+    "payment",
+    "delivery"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
+
